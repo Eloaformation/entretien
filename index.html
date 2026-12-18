@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prépa entretien SQL : questions et réponses – ELOA Formation</title>
+<meta name="description" content="Les questions SQL les plus posées en entretien DBA et data, avec réponses expliquées par un DBA de 20 ans d'expérience. 10 questions gratuites.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#1B2550;background:#F6F1EA;line-height:1.6}
+.nav{background:#14172d;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;flex-wrap:wrap;gap:10px}.nav b{font-size:22px}.nav b i{color:#E4572E;font-style:normal}.nav a{color:#fff;margin-left:18px;text-decoration:none;opacity:.85}
+.btn{background:#E4572E;color:#fff!important;padding:12px 22px;border-radius:10px;font-weight:700;display:inline-block;text-decoration:none;opacity:1!important}
+.hero{background:linear-gradient(160deg,#14172d,#1B2550);color:#fff;padding:50px 5vw}.k{font-family:monospace;color:#E4572E;letter-spacing:.1em;font-size:13px}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:8px 0;line-height:1.15}.hero h1 em{color:#E4572E;font-style:normal}.hero p{color:#cfd3e6;font-size:18px;max-width:640px}
+main{max-width:860px;margin:auto;padding:36px 5vw}.bar{display:flex;gap:10px;align-items:center;margin-bottom:16px;font-weight:700}
+details{background:#fff;border-radius:14px;margin-bottom:12px;box-shadow:0 6px 18px #1b255012}summary{padding:18px 20px;cursor:pointer;font-weight:700;list-style:none;display:flex;gap:12px}
+summary::before{content:"Q";background:#E4572E;color:#fff;border-radius:8px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+details div{padding:0 20px 18px 60px}code,pre{background:#14172d;color:#9ef;border-radius:6px;padding:2px 6px}pre{padding:12px;overflow:auto}
+.lock summary{opacity:.55;cursor:default}.lock summary::before{content:"🔒";background:#ccc}
+.cta{background:#1B2550;color:#fff;border-radius:16px;padding:24px;margin-top:24px}.cta h2{margin-top:0}
+footer{text-align:center;padding:30px;color:#666;font-size:14px}</style></head><body>
+<div class="nav"><b>ELOA<i>.</i> Entretiens</b><div><a href="https://exercices.eloaformation.com">Exercices</a><a href="https://blog.eloaformation.com">Blog</a><a class="btn" href="https://cours.eloaformation.com/eda0ae74-80f0-441c-b0d6-2c16261b0672">Les 50 questions</a></div></div>
+<div class="hero"><div class="k">// PRÉPA ENTRETIEN SQL</div><h1>Réussis ton <em>entretien SQL</em>.</h1><p>Les questions réellement posées en entretien DBA, développeur et data, avec la réponse expliquée par Olivier Thuillier, DBA depuis 20 ans (Canal+, TF1). Les 10 premières sont gratuites.</p></div>
+<main><div class="bar">✅ 10 questions gratuites · 🔒 40 dans le cours</div>
+<details><summary>Quelle est la différence entre WHERE et HAVING ?</summary><div>WHERE filtre les <b>lignes</b> avant le regroupement ; HAVING filtre les <b>groupes</b> après le GROUP BY. On ne peut pas mettre COUNT() dans un WHERE.<pre>SELECT client_id, COUNT(*) FROM Commandes GROUP BY client_id HAVING COUNT(*) &gt; 5;</pre></div></details>
+<details><summary>DELETE, TRUNCATE ou DROP : quelle différence ?</summary><div>DELETE supprime des lignes (WHERE possible, triggers déclenchés). TRUNCATE vide toute la table très vite et remet IDENTITY à zéro. DROP supprime la table elle-même (structure + données).</div></details>
+<details><summary>INNER JOIN ou LEFT JOIN ?</summary><div>INNER JOIN ne garde que les lignes qui correspondent des deux côtés. LEFT JOIN garde toutes les lignes de la table de gauche, avec NULL à droite quand il n'y a pas de correspondance.</div></details>
+<details><summary>Qu'est-ce qu'une clé primaire ?</summary><div>Une colonne (ou un groupe de colonnes) qui identifie chaque ligne de façon unique : valeurs uniques et jamais NULL. Une table n'en a qu'une.</div></details>
+<details><summary>Index cluster et non cluster : quelle différence ?</summary><div>L'index cluster définit l'ordre physique des données : une seule par table. Un index non cluster est une structure à part qui pointe vers les lignes : on peut en avoir plusieurs.</div></details>
+<details><summary>Pourquoi éviter SELECT * ?</summary><div>On lit et on transfère des colonnes inutiles, on empêche certains index couvrants, et le code casse si la table change. On liste les colonnes utiles.</div></details>
+<details><summary>Qu'est-ce que la normalisation ?</summary><div>Organiser les tables pour éviter la redondance et les incohérences (1NF, 2NF, 3NF…). Chaque information est stockée à un seul endroit.</div></details>
+<details><summary>UNION ou UNION ALL ?</summary><div>UNION supprime les doublons (donc trie, plus lent). UNION ALL garde tout, plus rapide. Si les doublons sont impossibles ou voulus : UNION ALL.</div></details>
+<details><summary>Que signifie ACID ?</summary><div>Atomicité (tout ou rien), Cohérence (règles respectées), Isolation (transactions séparées), Durabilité (une fois validé, c'est gravé, même après une panne).</div></details>
+<details><summary>Comment trouver les doublons dans une table ?</summary><div><pre>SELECT email, COUNT(*) FROM Clients GROUP BY email HAVING COUNT(*) &gt; 1;</pre></div></details>
+<details class="lock"><summary>Fonctions de fenêtrage : ROW_NUMBER, RANK, DENSE_RANK</summary></details>
+<details class="lock"><summary>Comment lire un plan d'exécution ?</summary></details>
+<details class="lock"><summary>Niveaux d'isolation et verrous (deadlocks)</summary></details>
+<details class="lock"><summary>Stratégie de sauvegarde FULL / DIFF / LOG</summary></details>
+<details class="lock"><summary>… et 36 autres questions</summary></details>
+<div class="cta"><h2>🎯 Les 50 questions, avec les pièges</h2>Toutes les réponses détaillées, les questions pièges et des exemples concrets.<br><br><a class="btn" href="https://cours.eloaformation.com/eda0ae74-80f0-441c-b0d6-2c16261b0672">Accéder aux 50 questions</a> &nbsp; <a class="btn" style="background:#ffffff22" href="https://exercices.eloaformation.com">S'entraîner gratuitement</a></div>
+</main><footer>© ELOA Formation · contact@eloaformation.com</footer></body></html>
